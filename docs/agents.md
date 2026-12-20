@@ -68,7 +68,7 @@ agentforge/
 ├── base_agent.py             # Shared abstract base class for all agents
 ├── search_agent.py           # SerpAPI search agent with tenacity exponential backoff
 ├── reader_agent.py           # BeautifulSoup scraping agent with parallel ThreadPoolExecutor
-├── writer_agent.py           # Groq Llama-3.3-70B report drafting agent with token cost guard
+├── writer_agent.py           # Groq report drafting with source links (GROQ_MODEL)
 ├── critique_agent.py         # Structured Pydantic critique agent with 1-10 quality rubric
 ├── pipeline.py               # Orchestrator managing sequential execution and logging
 ├── agent_manager.py          # Dynamic agent registry and lifecycle manager

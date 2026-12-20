@@ -47,7 +47,6 @@ class Pipeline:
             writer_agent = WriterAgent(
                 api_key=self.config.groq_api_key,
                 config={
-                    "model_name": "llama-3.3-70b-versatile",
                     "temperature": 0.5
                 }
             )
@@ -56,7 +55,6 @@ class Pipeline:
             critique_agent = CritiqueAgent(
                 api_key=self.config.groq_api_key,
                 config={
-                    "model_name": "llama-3.3-70b-versatile",
                     "temperature": 0.3
                 }
             )

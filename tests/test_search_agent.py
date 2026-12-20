@@ -2,6 +2,14 @@ from unittest.mock import MagicMock, patch
 import requests
 from search_agent import SearchAgent
 
+
+def test_search_error_does_not_expose_query_credentials():
+    agent = SearchAgent(api_key="test_secret")
+    with patch.object(agent, "_search", side_effect=requests.HTTPError("url?api_key=test_secret")):
+        result = agent.execute({"query": "sample"})
+    assert not result["success"]
+    assert "test_secret" not in result["error"]
+
 MOCK_SERP_RESPONSE = {
     "organic_results": [
         {

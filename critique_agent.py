@@ -55,7 +55,7 @@ class CritiqueAgent(BaseAgent):
         if not self.api_key:
             raise ValueError("GROQ_API_KEY must be provided or set in environment variables.")
 
-        model_name = self.config.get("model_name", "llama-3.3-70b-versatile")
+        model_name = self.config.get("model_name", os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"))
         temperature = self.config.get("temperature", 0.3)  
         
         self.llm = ChatGroq(

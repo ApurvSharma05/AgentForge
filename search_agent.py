@@ -103,7 +103,8 @@ class SearchAgent(BaseAgent):
         except Exception as e:
             return {
                 "success": False,
-                "error": f"Search execution failed: {str(e)}",
+                # HTTP exceptions can contain the full SerpAPI URL including the API key.
+                "error": f"Search execution failed: {type(e).__name__}",
                 "data": None
             }
     

@@ -3,6 +3,15 @@ import pytest
 from writer_agent import WriterAgent
 
 
+@pytest.mark.parametrize("content,reason", [("", "stop"), ("partial", "length")])
+def test_incomplete_reports_trigger_retry(content, reason):
+    agent = WriterAgent(api_key="test")
+    chain = MagicMock()
+    chain.invoke.return_value = MagicMock(content=content, response_metadata={"finish_reason": reason})
+    with pytest.raises(ValueError, match="empty or truncated"):
+        agent._invoke_chain.__wrapped__(agent, chain, {})
+
+
 def test_writer_invalid_input():
     agent = WriterAgent(api_key="fake_groq_key")
     # Missing research_data
@@ -28,6 +37,7 @@ def test_writer_execution_mocked():
         })
 
     assert result["success"] is True
+    assert 'https://example.com/ai' in result['data']['report']
     assert "Executive Summary" in result["data"]["report"]
     assert "estimated_tokens" in result["data"]
     assert "estimated_cost_usd" in result["data"]
